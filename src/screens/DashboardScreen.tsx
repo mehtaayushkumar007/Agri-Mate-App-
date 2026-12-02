@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   View,
@@ -7,90 +8,70 @@ import {
   Pressable,
   Alert,
 } from "react-native";
+
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import { LanguageCode } from "../constants/translations";
-
 type Props = {
-  language: LanguageCode;
+  language: string;
   farmerName?: string;
   onLogout: () => void;
-
 };
 
 export default function DashboardScreen({
-  language,
   farmerName = "Farmer",
- onLogout,
-
+  onLogout,
 }: Props) {
-  const isHindi = language === "hi-IN";
-
   const text = {
-    greeting: isHindi ? "नमस्ते किसान भाई!" : "Hello, Farmer!",
-    subtitle: isHindi ? "आपका Agri-Mate में स्वागत है" : "Welcome to Agri-Mate",
-    weather: isHindi ? "आज का मौसम" : "Today's Weather",
-    weatherInfo: isHindi
-      ? "मौसम की जानकारी जल्द आएगी"
-      : "Weather updates coming soon",
-    services: isHindi ? "कृषि सेवाएं" : "Farming Services",
-    crop: isHindi ? "फसल सुझाव" : "Crop Recommendation",
-    disease: isHindi ? "फसल रोग पहचानें" : "Disease Detection",
-    ai: isHindi ? "AI कृषि सहायक" : "AI Farming Assistant",
-    soil: isHindi ? "मिट्टी की जानकारी" : "Soil Information",
-    recent: isHindi ? "किसान के लिए" : "For Farmers",
-    tip: isHindi
-      ? "फसल की अच्छी पैदावार के लिए मिट्टी की जांच जरूर करवाएं।"
-      : "Test your soil regularly for better crop productivity.",
-    home: isHindi ? "होम" : "Home",
-    profile: isHindi ? "प्रोफाइल" : "Profile",
-    help: isHindi ? "सहायता" : "Help",
+    greeting: "Hello, Farmer!",
+    subtitle: "Welcome to Agri-Mate",
+    weather: "Today's Weather",
+    weatherInfo: "Weather updates coming soon",
+    services: "Farming Services",
+    crop: "Crop Recommendation",
+    disease: "Disease Detection",
+    ai: "AI Farming Assistant",
+    soil: "Soil Information",
+    recent: "For Farmers",
+    tip: "Test your soil regularly for better crop productivity.",
+    home: "Home",
+    profile: "Profile",
+    help: "Help",
   };
 
   const openFeature = (feature: string) => {
     Alert.alert(
       feature,
-      isHindi
-        ? "यह सुविधा जल्द ही उपलब्ध होगी।"
-        : "This feature will be available soon.",
+      "This feature will be available soon."
     );
   };
 
   const features = [
     {
       title: text.crop,
-      subtitle: isHindi
-        ? "अपनी जमीन के लिए सही फसल चुनें"
-        : "Find the right crop for your land",
+      subtitle: "Find the right crop for your land",
       icon: "sprout" as const,
       color: "#E7F4E8",
       iconColor: "#2E7D32",
     },
     {
       title: text.disease,
-      subtitle: isHindi
-        ? "फसल की फोटो से रोग पहचानें"
-        : "Identify diseases using crop photos",
+      subtitle: "Identify diseases using crop photos",
       icon: "leaf" as const,
       color: "#FFF1E3",
       iconColor: "#E58A24",
     },
     {
       title: text.ai,
-      subtitle: isHindi
-        ? "खेती से जुड़े सवाल पूछें"
-        : "Ask questions about farming",
+      subtitle: "Ask questions about farming",
       icon: "robot" as const,
       color: "#EDEBFA",
       iconColor: "#6755B9",
     },
     {
       title: text.soil,
-      subtitle: isHindi
-        ? "मिट्टी के अनुसार सलाह पाएं"
-        : "Get soil-based farming advice",
+      subtitle: "Get soil-based farming advice",
       icon: "terrain" as const,
       color: "#F8EDE3",
       iconColor: "#A56837",
@@ -105,36 +86,38 @@ export default function DashboardScreen({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {/* Header */}
-       <View style={styles.header}>
-  <View>
-    <Text style={styles.brand}>Agri-Mate 🌱</Text>
-    <Text style={styles.headerSubtitle}>
-      {text.subtitle}
-    </Text>
-  </View>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.brand}>Agri-Mate 🌱</Text>
+            <Text style={styles.headerSubtitle}>
+              {text.subtitle}
+            </Text>
+          </View>
 
-  <Pressable
-    style={styles.logoutButton}
-    onPress={onLogout}
-  >
-    <MaterialCommunityIcons
-      name="logout"
-      size={23}
-      color="#D32F2F"
-    />
-  </Pressable>
-</View>
+          <Pressable
+            style={styles.logoutButton}
+            onPress={onLogout}
+          >
+            <MaterialCommunityIcons
+              name="logout"
+              size={23}
+              color="#D32F2F"
+            />
+          </Pressable>
+        </View>
 
-        {/* Welcome */}
         <View style={styles.welcomeCard}>
           <View style={styles.welcomeTextContainer}>
-            <Text style={styles.greeting}>{text.greeting}</Text>
-            <Text style={styles.farmerName}>{farmerName}</Text>
+            <Text style={styles.greeting}>
+              {text.greeting}
+            </Text>
+
+            <Text style={styles.farmerName}>
+              {farmerName}
+            </Text>
+
             <Text style={styles.welcomeDescription}>
-              {isHindi
-                ? "आज अपनी खेती को और स्मार्ट बनाएं।"
-                : "Make your farming smarter today."}
+              Make your farming smarter today.
             </Text>
           </View>
 
@@ -145,8 +128,9 @@ export default function DashboardScreen({
           />
         </View>
 
-        {/* Weather */}
-        <Text style={styles.sectionTitle}>{text.weather}</Text>
+        <Text style={styles.sectionTitle}>
+          {text.weather}
+        </Text>
 
         <View style={styles.weatherCard}>
           <View style={styles.weatherIcon}>
@@ -158,8 +142,12 @@ export default function DashboardScreen({
           </View>
 
           <View style={{ flex: 1 }}>
-            <Text style={styles.weatherTitle}>{text.weather}</Text>
-            <Text style={styles.weatherDescription}>{text.weatherInfo}</Text>
+            <Text style={styles.weatherTitle}>
+              {text.weather}
+            </Text>
+            <Text style={styles.weatherDescription}>
+              {text.weatherInfo}
+            </Text>
           </View>
 
           <MaterialCommunityIcons
@@ -169,8 +157,9 @@ export default function DashboardScreen({
           />
         </View>
 
-        {/* Farming Services */}
-        <Text style={styles.sectionTitle}>{text.services}</Text>
+        <Text style={styles.sectionTitle}>
+          {text.services}
+        </Text>
 
         <View style={styles.featureGrid}>
           {features.map((feature, index) => (
@@ -183,7 +172,10 @@ export default function DashboardScreen({
               onPress={() => openFeature(feature.title)}
             >
               <View
-                style={[styles.featureIcon, { backgroundColor: feature.color }]}
+                style={[
+                  styles.featureIcon,
+                  { backgroundColor: feature.color },
+                ]}
               >
                 <MaterialCommunityIcons
                   name={feature.icon}
@@ -192,9 +184,13 @@ export default function DashboardScreen({
                 />
               </View>
 
-              <Text style={styles.featureTitle}>{feature.title}</Text>
+              <Text style={styles.featureTitle}>
+                {feature.title}
+              </Text>
 
-              <Text style={styles.featureSubtitle}>{feature.subtitle}</Text>
+              <Text style={styles.featureSubtitle}>
+                {feature.subtitle}
+              </Text>
 
               <MaterialCommunityIcons
                 name="arrow-right-circle"
@@ -206,8 +202,9 @@ export default function DashboardScreen({
           ))}
         </View>
 
-        {/* Farming Tip */}
-        <Text style={styles.sectionTitle}>{text.recent}</Text>
+        <Text style={styles.sectionTitle}>
+          {text.recent}
+        </Text>
 
         <View style={styles.tipCard}>
           <MaterialCommunityIcons
@@ -218,17 +215,24 @@ export default function DashboardScreen({
 
           <View style={{ flex: 1 }}>
             <Text style={styles.tipTitle}>
-              {isHindi ? "आज की खेती की सलाह" : "Farming Tip"}
+              Farming Tip
             </Text>
-            <Text style={styles.tipDescription}>{text.tip}</Text>
+            <Text style={styles.tipDescription}>
+              {text.tip}
+            </Text>
           </View>
         </View>
 
-        {/* Bottom Navigation */}
         <View style={styles.bottomNavigation}>
           <Pressable style={styles.navItem}>
-            <MaterialCommunityIcons name="home" size={25} color="#2E7D32" />
-            <Text style={styles.activeNavText}>{text.home}</Text>
+            <MaterialCommunityIcons
+              name="home"
+              size={25}
+              color="#2E7D32"
+            />
+            <Text style={styles.activeNavText}>
+              {text.home}
+            </Text>
           </Pressable>
 
           <Pressable
@@ -240,7 +244,9 @@ export default function DashboardScreen({
               size={25}
               color="#7A897C"
             />
-            <Text style={styles.navText}>{text.profile}</Text>
+            <Text style={styles.navText}>
+              {text.profile}
+            </Text>
           </Pressable>
 
           <Pressable
@@ -252,7 +258,9 @@ export default function DashboardScreen({
               size={25}
               color="#7A897C"
             />
-            <Text style={styles.navText}>{text.help}</Text>
+            <Text style={styles.navText}>
+              {text.help}
+            </Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -284,14 +292,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#758477",
     marginTop: 3,
-  },
-  profileButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
-    backgroundColor: "#E5F1E3",
-    alignItems: "center",
-    justifyContent: "center",
   },
   welcomeCard: {
     backgroundColor: "#2E7D32",
@@ -350,13 +350,13 @@ const styles = StyleSheet.create({
     color: "#263D2C",
   },
   logoutButton: {
-  width: 46,
-  height: 46,
-  borderRadius: 14,
-  backgroundColor: '#FCE8E6',
-  alignItems: 'center',
-  justifyContent: 'center',
-},
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: "#FCE8E6",
+    alignItems: "center",
+    justifyContent: "center",
+  },
   weatherDescription: {
     fontSize: 12,
     color: "#788579",

@@ -6,33 +6,49 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F9F4"
+    },
+
     "ios": {
       "supportsTablet": true
     },
+
     "android": {
+      "package": "com.anonymous.AgriMate",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#F5F9F4"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.AgriMate",
-      "googleServicesFile": "./google-services.json"
+      "permissions": ["android.permission.RECORD_AUDIO"]
     },
+
     "web": {
       "favicon": "./assets/favicon.png"
     },
+
     "plugins": [
       "expo-status-bar",
       "expo-font",
       "@react-native-firebase/app",
-      "@react-native-firebase/auth"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "3aa9f35d-58cd-4be1-b292-1dc64c8f3e88"
-      }
-    }
+      "@react-native-firebase/auth",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Agri-Mate needs microphone access to listen to your farming questions.",
+          "speechRecognitionPermission": "Agri-Mate uses speech recognition to understand your farming questions.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ]
+    ]
   }
 }

@@ -12,7 +12,7 @@ import {
   onAuthStateChanged,
   signOut,
 } from '@react-native-firebase/auth';
-
+import FarmerHomeScreen from './src/screens/FarmerHomeScreen';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import LanguageScreen from './src/screens/LanguageScreen';
 import FarmerLoginScreen from './src/screens/FarmerLoginScreen';
@@ -325,13 +325,13 @@ export default function App() {
         />
       )}
 
-      {currentScreen === 'dashboard' && (
-        <DashboardScreen
-          language={language}
-          farmerName="Farmer"
-          onLogout={handleLogout}
-        />
-      )}
+     {currentScreen === 'dashboard' && (
+  <FarmerHomeScreen
+    language={language}
+    farmerName="Farmer"
+    onLogout={handleLogout}
+  />
+)}
 
     </View>
   );
